@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI E-Commerce Store</title>
+<style>
+body{
+font-family:Arial;
+margin:0;
+background:#f4f4f4;
+}
+
+header{
+background:#1e3a8a;
+color:white;
+padding:15px;
+display:flex;
+justify-content:space-between;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.card{
+background:white;
+padding:15px;
+border-radius:10px;
+text-align:center;
+box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+}
+
+button{
+padding:10px;
+border:none;
+background:#2563eb;
+color:white;
+cursor:pointer;
+border-radius:5px;
+}
+
+#cart{
+position:fixed;
+right:10px;
+top:80px;
+width:250px;
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>AI Shop</h2>
+<div>
+Cart: <span id="count">0</span>
+</div>
+</header>
+
+<div class="products" id="products"></div>
+
+<div id="cart">
+<h3>Cart</h3>
+<div id="cartItems"></div>
+<h4>Total ₹<span id="total">0</span></h4>
+</div>
+
+<script>
+
+const products=[
+{
+id:1,
+name:"Gaming Laptop",
+price:65000,
+image:"https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500"
+},
+{
+id:2,
+name:"Smartphone",
+price:25000,
+image:"https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500"
+},
+{
+id:3,
+name:"Smart Watch",
+price:5000,
+image:"https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=500"
+},
+{
+id:4,
+name:"Headphones",
+price:3000,
+image:"https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500"
+},
+{
+id:5,
+name:"Bluetooth Speaker",
+price:2800,
+image:"https://images.unsplash.com/photo-1545454675-3531b543be5d?w=500"
+},
+{
+id:6,
+name:"Gaming Mouse",
+price:1200,
+image:"https://images.unsplash.com/photo-1527814050087-3793815479db?w=500"
+}
+];
+
+let cart=[];
+
+function displayProducts(){
+
+let html="";
+
+products.forEach(product=>{
+
+html+=`
+<div class="card">
+
+<img src="${product.image}">
+
+<h3>${product.name}</h3>
+
+<p>₹${product.price}</p>
+
+<button onclick="addToCart(${product.id})">
+Add To Cart
+</button>
+
+</div>
+`;
+
+});
+
+document.getElementById("products").innerHTML=html;
+}
+
+displayProducts();
+
+function addToCart(id){
+
+const product=
+products.find(
+p=>p.id===id
+);
+
+cart.push(product);
+
+updateCart();
+}
+
+function updateCart(){
+
+let html="";
+let total=0;
+
+cart.forEach(item=>{
+
+html+=`
+<p>
+${item.name}
+- ₹${item.price}
+</p>
+`;
+
+total+=item.price;
+});
+
+document.getElementById("cartItems").innerHTML=html;
+document.getElementById("total").innerText=total;
+document.getElementById("count").innerText=cart.length;
+}
+
+</script>
+
+</body>
+</html>
